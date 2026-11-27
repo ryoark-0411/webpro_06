@@ -3,6 +3,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
@@ -22,6 +23,13 @@ let station2 = [
   { id:6, code:"JE17", name:"千葉みなと駅", change:"千葉都市モノレール", passengers:16602, distance:39.0 },
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
+
+let soccer_japan = [
+  {id:1, name:"塩貝健人", position:"FW", number:"25",team:"ヴォルフスブルク",league:"ブンデスリーガ２部"},
+  {id:2, name:"冨安健洋", position:"DF", number:"22",team:"クリスタルパレス",league:"プレミアリーグ"},
+  {id:3, name:"久保建英", position:"MF", number:"20",team:"レアル・ソシエダ",league:"ラ・リーガ"},
+  {id:4, name:"鎌田大地", position:"MF", number:"10",team:"クリスタルパレス",league:"プレミヤリーグ"},
+]
 
 
 
@@ -44,11 +52,31 @@ app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', {data: station2} );
 });
 
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('public/keiyo2_new.html');
+});
+
+// Read
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = station2[ number ];
-  res.render('keiyo2_detail', {data: detail} );
+  res.render('keiyo2_detail', {id: number, data: detail} );
+});
+
+app.get("/soccer", (req, res) => {
+  res.render("soccer", { data: soccer_japan });
+});
+
+app.get("/soccer/:number", (req, res) => {
+  let number = Number(req.params.number);
+  let detail = soccer_japan[number];
+
+  if (!detail) {
+    return res.status(404).send("選手が見つかりません");
+  }
+
+  res.render("soccer_detail", { data: detail });
 });
 
 app.get("/hello1", (req, res) => {
