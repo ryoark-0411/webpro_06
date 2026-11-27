@@ -64,6 +64,11 @@ app.get("/keiyo2/:number", (req, res) => {
   res.render('keiyo2_detail', {id: number, data: detail} );
 });
 
+app.get("/keiyo2/delete/:number", (req, res) => {
+  station2.splice(req.params.number, 1);
+  res.redirect('/keiyo2');
+});
+
 app.get("/soccer", (req, res) => {
   res.render("soccer", { data: soccer_japan });
 });
