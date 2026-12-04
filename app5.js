@@ -114,6 +114,10 @@ app.get("/soccer", (req, res) => {
   res.render("soccer", { data: soccer_japan });
 });
 
+app.get("/soccer/create", (req, res) => {
+  res.redirect('/public/soccer_new.html');
+});
+
 app.get("/soccer/:number", (req, res) => {
   let number = Number(req.params.number);
   let detail = soccer_japan[number];
@@ -125,10 +129,26 @@ app.get("/soccer/:number", (req, res) => {
   res.render("soccer_detail", { data: detail });
 });
 
-app.get("/soccer_create", (req, res) => {
-  res.render("soccer_create");
-});
+// Create（新規追加）
+app.post("/soccer", (req, res) => {
+  const id = soccer_japan.length + 1;
+  const name = req.body.name;
+  const position = req.body.position;
+  const number = req.body.number;
+  const team = req.body.team;
+  const league = req.body.league;
 
+  soccer_japan.push({
+    id: id,
+    name: name,
+    position: position,
+    number: number,
+    team: team,
+    league: league
+  });
+
+  res.redirect("/soccer");
+});
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";

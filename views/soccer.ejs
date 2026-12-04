@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>サッカー選手一覧</title>
+</head>
+<body>
+    <h1>サッカー選手一覧</h1>
+
+    <a href="/soccer/create">新規追加</a>
+
+    <table border="1">
+        <tr>
+            <th>選手名</th>
+            <th>ポジション</th>
+            <th>背番号</th>
+            <th>所属チーム</th>
+            <th>リーグ</th>
+        </tr>
+
+        <% for(let i = 0; i < data.length; i++) { %>
+        <tr>
+            <td>
+                <a href="/soccer/<%= i %>">
+                    <%= data[i].name %>
+                </a>
+            </td>
+            <td><%= data[i].position %></td>
+            <td><%= data[i].number %></td>
+            <td><%= data[i].team %></td>
+            <td><%= data[i].league %></td>
+        </tr>
+        <% } %>
+
+    </table>
+</body>
+</html>
