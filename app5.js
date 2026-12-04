@@ -129,6 +129,11 @@ app.get("/soccer/:number", (req, res) => {
   res.render("soccer_detail", { data: detail });
 });
 
+app.get("/soccer/delete/:number", (req, res) => {
+  soccer_japan.splice(req.params.number, 1);
+  res.redirect("/soccer");
+});
+
 // Create（新規追加）
 app.post("/soccer", (req, res) => {
   const id = soccer_japan.length + 1;
