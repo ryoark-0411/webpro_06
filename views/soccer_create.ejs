@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>選手の新規追加</title>
+</head>
+<body>
+    <h1>選手の新規追加</h1>
+
+    <form action="/soccer" method="POST">
+        選手名：
+        <input type="text" name="name"><br>
+
+        ポジション：
+        <input type="text" name="position"><br>
+
+        背番号：
+        <input type="number" name="number"><br>
+
+        所属チーム：
+        <input type="text" name="team"><br>
+
+        リーグ：
+        <input type="text" name="league"><br>
+
+        <input type="submit" value="追加">
+    </form>
+
+    <a href="/soccer">一覧に戻る</a>
+</body>
+</html>

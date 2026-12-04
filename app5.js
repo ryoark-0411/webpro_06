@@ -1,3 +1,4 @@
+"use strict";
 const express = require("express");
 const app = express();
 
@@ -29,6 +30,7 @@ let soccer_japan = [
   {id:2, name:"冨安健洋", position:"DF", number:"22",team:"クリスタルパレス",league:"プレミアリーグ"},
   {id:3, name:"久保建英", position:"MF", number:"20",team:"レアル・ソシエダ",league:"ラ・リーガ"},
   {id:4, name:"鎌田大地", position:"MF", number:"10",team:"クリスタルパレス",league:"プレミヤリーグ"},
+  {id:5, name:"坂本達裕", position:"FW", number:"30",team:"コヴェントリー・シティ",league:"プレミアリーグ"},
 ]
 
 
@@ -53,7 +55,7 @@ app.get("/keiyo2", (req, res) => {
 });
 
 app.get("/keiyo2/create", (req, res) => {
-  res.redirect('public/keiyo2_new.html');
+  res.redirect('/public/keiyo2_new.html');
 });
 
 // Read
@@ -62,11 +64,6 @@ app.get("/keiyo2/:number", (req, res) => {
   const number = req.params.number;
   const detail = station2[ number ];
   res.render('keiyo2_detail', {id: number, data: detail} );
-});
-
-app.get("/keiyo2/delete/:number", (req, res) => {
-  station2.splice(req.params.number, 1);
-  res.redirect('/keiyo2');
 });
 
 // Delete
@@ -127,6 +124,11 @@ app.get("/soccer/:number", (req, res) => {
 
   res.render("soccer_detail", { data: detail });
 });
+
+app.get("/soccer_create", (req, res) => {
+  res.render("soccer_create");
+});
+
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
