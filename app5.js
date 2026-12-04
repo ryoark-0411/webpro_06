@@ -32,8 +32,14 @@ let soccer_japan = [
   {id:4, name:"鎌田大地", position:"MF", number:"10",team:"クリスタルパレス",league:"プレミヤリーグ"},
   {id:5, name:"坂本達裕", position:"FW", number:"30",team:"コヴェントリー・シティ",league:"プレミアリーグ"},
 ]
-
-
+let music = [
+  {id:1, name:"Aimer", genre:"J-POP", song:"残響散歌"},
+  {id:2, name:"YOASOBI", genre:"J-POP", song:"アイドル"},
+  {id:3, name:"BUMP OF CHICKEN", genre:"J-POP", song:"天体観測"},
+  {id:4, name:"RADWIMPS", genre:"J-POP", song:"前前前世"},
+  {id:5, name:"Official髭男dism", genre:"J-POP", song:"Pretender"},
+  {id:6, name:"spyair", genre:"J-POP", song:"オレンジ"},
+] 
 
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
@@ -183,6 +189,46 @@ app.post("/soccer", (req, res) => {
 
   res.redirect("/soccer");
 });
+
+// 一覧表示
+app.get("/music", (req, res) => {
+  res.render("music", {data: music});
+});
+
+// 新規追加画面
+app.get("/music/create", (req, res) => {
+  res.redirect("/public/music_new.html");
+});
+
+// 詳細表示
+app.get("/music/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = music[number];
+
+  if (!detail) {
+    return res.status(404).send("歌手が見つかりません");
+  }
+
+  res.render("music_detail", {data: detail});
+});
+
+// 新規追加
+app.post("/music", (req, res) => {
+  const id = music.length + 1;
+  const name = req.body.name;
+  const genre = req.body.genre;
+  const song = req.body.song;
+
+  music.push({
+    id: id,
+    name: name,
+    genre: genre,
+    song: song
+  });
+
+  res.redirect("/music");
+});
+
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";

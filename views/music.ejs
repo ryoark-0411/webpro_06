@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>歌手一覧</title>
+</head>
+<body>
+    <h1>歌手一覧</h1>
+
+    <a href="/music/create">新規追加</a>
+
+    <table border="1">
+        <tr>
+            <th>歌手名</th>
+            <th>ジャンル</th>
+            <th>代表曲</th>
+            <th>編集</th>
+            <th>削除</th>
+        </tr>
+
+        <% for(let i = 0; i < data.length; i++) { %>
+        <tr>
+            <td>
+                <a href="/music/<%= i %>">
+                    <%= data[i].name %>
+                </a>
+            </td>
+            <td><%= data[i].genre %></td>
+            <td><%= data[i].song %></td>
+            <td>
+                <a href="/music/edit/<%= i %>">編集</a>
+            </td>
+            <td>
+                <a href="/music/delete/<%= i %>">削除</a>
+            </td>
+        </tr>
+        <% } %>
+
+    </table>
+</body>
+</html>
