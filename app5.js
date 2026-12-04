@@ -134,7 +134,34 @@ app.get("/soccer/delete/:number", (req, res) => {
   res.redirect("/soccer");
 });
 
+// Edit（編集画面）
+app.get("/soccer/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = soccer_japan[number];
 
+  if (!detail) {
+    return res.status(404).send("選手が見つかりません");
+  }
+
+  res.render("soccer_edit", {id: number, data: detail});
+});
+
+// Update（更新処理）
+app.post("/soccer/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!soccer_japan[number]) {
+    return res.status(404).send("選手が見つかりません");
+  }
+
+  soccer_japan[number].name = req.body.name;
+  soccer_japan[number].position = req.body.position;
+  soccer_japan[number].number = req.body.number;
+  soccer_japan[number].team = req.body.team;
+  soccer_japan[number].league = req.body.league;
+
+  res.redirect("/soccer");
+});
 
 // Create（新規追加）
 app.post("/soccer", (req, res) => {

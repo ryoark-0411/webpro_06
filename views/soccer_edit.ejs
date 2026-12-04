@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>選手情報の編集</title>
+</head>
+<body>
+    <h1>選手情報の編集</h1>
+
+    <form action="/soccer/update/<%= id %>" method="POST">
+        選手名：
+        <input type="text" name="name" value="<%= data.name %>"><br>
+
+        ポジション：
+        <input type="text" name="position" value="<%= data.position %>"><br>
+
+        背番号：
+        <input type="number" name="number" value="<%= data.number %>"><br>
+
+        所属チーム：
+        <input type="text" name="team" value="<%= data.team %>"><br>
+
+        リーグ：
+        <input type="text" name="league" value="<%= data.league %>"><br>
+
+        <input type="submit" value="更新">
+    </form>
+
+    <a href="/soccer">一覧に戻る</a>
+</body>
+</html>
