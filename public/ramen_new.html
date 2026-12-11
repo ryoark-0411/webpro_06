@@ -2,30 +2,24 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>ラーメン店の新規登録</title>
+    <title>ラーメン店の新規追加</title>
 </head>
 <body>
-    <h1>ラーメン店の新規登録</h1>
+    <h1>ラーメン店の新規追加</h1>
 
-    <form action="/ramen" method="post">
-        <p>
-            店名：
-            <input type="text" name="name">
-        </p>
+    <form action="/ramen" method="POST">
+        店名：
+        <input type="text" name="name"><br>
 
-        <p>
-            種類：
-            <input type="text" name="type">
-        </p>
+        種類：
+        <input type="text" name="type"><br>
 
-        <p>
-            公式サイト：
-            <input type="url" name="url">
-        </p>
+        公式サイト：
+        <input type="url" name="url"><br>
 
-        <input type="submit" value="登録">
+        <input type="submit" value="追加">
     </form>
 
-    <p><a href="/ramen">一覧に戻る</a></p>
+    <a href="/ramen">一覧に戻る</a>
 </body>
 </html>
