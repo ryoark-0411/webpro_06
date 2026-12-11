@@ -40,6 +40,13 @@ let music = [
   {id:5, name:"Official髭男dism", genre:"J-POP", song:"Pretender"},
   {id:6, name:"spyair", genre:"J-POP", song:"オレンジ"},
 ] 
+let ramen = [
+  {id:1, name:"一蘭", type:"豚骨ラーメン", url:"https://ichiran.com/"},
+  {id:2, name:"一風堂", type:"豚骨ラーメン", url:"https://www.ippudo.com/"},
+  {id:3, name:"山頭火", type:"塩ラーメン", url:"https://www.santouka.co.jp/"},
+  {id:4, name:"天下一品", type:"こってりラーメン", url:"https://tenkaippin.com/"},
+  {id:5, name:"中本", type:"味噌ラーメン", url:"https://nakamoto.in/"},
+]
 
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
@@ -267,6 +274,84 @@ app.post("/music/update/:number", (req, res) => {
   music[number].song = req.body.song;
 
   res.redirect("/music");
+});
+
+// 一覧表示
+app.get("/ramen", (req, res) => {
+  res.render("ramen", {data: ramen});
+});
+
+// 新規追加画面
+app.get("/ramen/create", (req, res) => {
+  res.redirect("/public/ramen_new.html");
+});
+
+// 詳細表示
+app.get("/ramen/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = ramen[number];
+
+  if (!detail) {
+    return res.status(404).send("ラーメン店が見つかりません");
+  }
+
+  res.render("ramen_detail", {data: detail});
+});
+
+// 新規追加
+app.post("/ramen", (req, res) => {
+  const id = ramen.length + 1;
+  const name = req.body.name;
+  const type = req.body.type;
+  const url = req.body.url;
+
+  ramen.push({
+    id: id,
+    name: name,
+    type: type,
+    url: url
+  });
+
+  res.redirect("/ramen");
+});
+
+// 編集画面
+app.get("/ramen/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = ramen[number];
+
+  if (!detail) {
+    return res.status(404).send("ラーメン店が見つかりません");
+  }
+
+  res.render("ramen_edit", {id: number, data: detail});
+});
+
+// 更新処理
+app.post("/ramen/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!ramen[number]) {
+    return res.status(404).send("ラーメン店が見つかりません");
+  }
+
+  ramen[number].name = req.body.name;
+  ramen[number].type = req.body.type;
+  ramen[number].url = req.body.url;
+
+  res.redirect("/ramen");
+});
+
+// 削除処理
+app.get("/ramen/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!ramen[number]) {
+    return res.status(404).send("ラーメン店が見つかりません");
+  }
+
+  ramen.splice(number, 1);
+  res.redirect("/ramen");
 });
 
 app.get("/hello1", (req, res) => {
