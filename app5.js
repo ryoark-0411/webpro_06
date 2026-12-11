@@ -229,6 +229,45 @@ app.post("/music", (req, res) => {
   res.redirect("/music");
 });
 
+// 削除
+app.get("/music/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!Number.isInteger(number) ||
+      number < 0 || number >= music.length) {
+    return res.status(404).send("歌手が見つかりません");
+  }
+
+  music.splice(number, 1);
+  res.redirect("/music");
+});
+
+// 編集画面
+app.get("/music/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = music[number];
+
+  if (!detail) {
+    return res.status(404).send("歌手が見つかりません");
+  }
+
+  res.render("music_edit", {id: number, data: detail});
+});
+
+// 更新処理
+app.post("/music/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!music[number]) {
+    return res.status(404).send("歌手が見つかりません");
+  }
+
+  music[number].name = req.body.name;
+  music[number].genre = req.body.genre;
+  music[number].song = req.body.song;
+
+  res.redirect("/music");
+});
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
