@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ラーメン店情報の編集</title>
+</head>
+<body>
+    <h1>ラーメン店情報の編集</h1>
+
+    <form action="/ramen/update/<%= id %>" method="POST">
+        店名：
+        <input type="text" name="name" value="<%= data.name %>"><br>
+
+        種類：
+        <input type="text" name="type" value="<%= data.type %>"><br>
+
+        公式サイト：
+        <input type="url" name="url" value="<%= data.url %>"><br>
+
+        <input type="submit" value="更新">
+    </form>
+
+    <a href="/ramen">一覧に戻る</a>
+</body>
+</html>

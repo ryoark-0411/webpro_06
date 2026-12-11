@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ラーメン店一覧</title>
+</head>
+<body>
+    <h1>ラーメン店一覧</h1>
+
+    <p><a href="/ramen/create">新規追加</a></p>
+
+    <table border="1">
+        <tr>
+            <th>店名</th>
+            <th>種類</th>
+            <th>公式サイト</th>
+            <th>編集</th>
+            <th>削除</th>
+        </tr>
+
+        <% for(let i = 0; i < data.length; i++) { %>
+        <tr>
+            <td>
+                <a href="/ramen/<%= i %>">
+                    <%= data[i].name %>
+                </a>
+            </td>
+
+            <td><%= data[i].type %></td>
+
+            <td>
+                <% if (/^https?:\/\//i.test(data[i].url)) { %>
+                <a href="<%= data[i].url %>">公式サイト</a>
+                <% } %>
+            </td>
+
+            <td>
+                <a href="/ramen/edit/<%= i %>">編集</a>
+            </td>
+
+            <td>
+                <a href="/ramen/delete/<%= i %>">削除</a>
+            </td>
+        </tr>
+        <% } %>
+    </table>
+</body>
+</html>
