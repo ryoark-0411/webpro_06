@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>歌手情報の編集</title>
+</head>
+<body>
+    <h1>歌手情報の編集</h1>
+
+    <form action="/music/update/<%= id %>" method="post">
+        <p>
+            名前：
+            <input type="text" name="name" value="<%= data.name %>">
+        </p>
+
+        <p>
+            ジャンル：
+            <input type="text" name="genre" value="<%= data.genre %>">
+        </p>
+
+        <p>
+            曲名：
+            <input type="text" name="song" value="<%= data.song %>">
+        </p>
+
+        <input type="submit" value="更新">
+    </form>
+
+    <p><a href="/music">一覧に戻る</a></p>
+</body>
+</html>
