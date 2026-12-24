@@ -31,7 +31,7 @@ http://localhost:8080/soccer
 また，一覧画面から新規追加，詳細表示，編集，
 削除を行うことができる．
 
-![選手一覧画面](images/soccer_list.png)
+![選手一覧画面](images/ichiran.png)
 
 ## 5. 詳細表示
 
@@ -39,7 +39,7 @@ http://localhost:8080/soccer
 2. 選択した選手の詳細情報が表示される．
 3. 「選手一覧に戻る」をクリックすると一覧画面に戻る．
 
-![選手詳細画面](images/soccer_detail.png)
+![選手詳細画面](images/shousai.png)
 
 ## 6. 新規追加
 
@@ -56,7 +56,7 @@ http://localhost:8080/soccer
 | 所属チーム | 千葉FC |
 | リーグ | Jリーグ |
 
-![新規追加画面](images/soccer_new.png)
+![新規追加画面](images/tuika.png)
 
 ## 7. 編集
 
@@ -66,7 +66,7 @@ http://localhost:8080/soccer
 4. 「更新」ボタンをクリックする．
 5. 一覧画面に戻り，変更内容を確認する．
 
-![編集画面](images/soccer_edit.png)
+![編集画面](images/henshu.png)
 
 ## 8. 削除
 
@@ -77,7 +77,7 @@ http://localhost:8080/soccer
 削除の確認画面は表示されないため，
 削除する選手を十分に確認してから操作すること．
 
-![削除後の画面](images/soccer_delete.png)
+![削除後の画面](images/sakujyo.png)
 
 ## 9. 注意事項
 
