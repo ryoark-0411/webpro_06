@@ -1,18 +1,32 @@
-<!Doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <title><%= data.name %></title>
+    <meta charset="UTF-8">
+    <title><%= data.name %>の詳細</title>
 </head>
 <body>
-  <h2><%= data.name %>の詳細</h2>
-  <table border="1">
-    <tr><th>項目</th><th>データ</th></tr>
-    <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>店名</td><td><%= data.name %></td></tr>
-    <tr><td>種類</td><td><%= data.type %></td></tr>
-    <tr><td>公式サイト</td><td><a href="<%= data.url %>"><%= data.url %></a></td></tr>
-  </table>
-  <a href="/ramen">ラーメン店一覧に戻る</a>
+    <h2><%= data.name %>の詳細</h2>
+
+    <table border="1">
+        <tr><th>項目</th><th>データ</th></tr>
+        <tr><td>ID</td><td><%= data.id %></td></tr>
+        <tr><td>店名</td><td><%= data.name %></td></tr>
+        <tr><td>種類</td><td><%= data.type %></td></tr>
+        <tr><td>発祥地</td><td><%= data.origin %></td></tr>
+        <tr><td>看板メニュー</td><td><%= data.menu %></td></tr>
+        <tr>
+            <td>公式サイト</td>
+            <td>
+                <% if (/^https?:\/\//i.test(data.url)) { %>
+                    <a href="<%= data.url %>">公式サイトはこちら</a>
+                <% } else { %>
+                    未登録
+                <% } %>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+    <a href="/ramen">一覧に戻る</a>
 </body>
 </html>

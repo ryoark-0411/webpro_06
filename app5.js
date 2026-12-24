@@ -43,12 +43,12 @@ let music = [
 ];
 
 let ramen = [
-  {id:1, name:"一蘭", type:"豚骨ラーメン", url:"https://ichiran.com/"},
-  {id:2, name:"一風堂", type:"豚骨ラーメン", url:"https://www.ippudo.com/"},
-  {id:3, name:"山頭火", type:"塩ラーメン", url:"https://www.santouka.co.jp/"},
-  {id:4, name:"天下一品", type:"こってりラーメン", url:"https://tenkaippin.com/"},
-  {id:5, name:"中本", type:"味噌タンメン", url:"https://www.moukotanmen-nakamoto.com/"},
-]
+  {id:1, name:"一蘭", type:"豚骨ラーメン", origin:"福岡県", menu:"天然とんこつラーメン", url:"https://ichiran.com/"},
+  {id:2, name:"一風堂", type:"豚骨ラーメン", origin:"福岡県", menu:"白丸元味", url:"https://www.ippudo.com/"},
+  {id:3, name:"山頭火", type:"塩ラーメン", origin:"北海道", menu:"しおらーめん", url:"https://www.santouka.co.jp/"},
+  {id:4, name:"天下一品", type:"こってりラーメン", origin:"京都府", menu:"こってり", url:"https://www.tenkaippin.co.jp/"},
+  {id:5, name:"中本", type:"味噌タンメン", origin:"東京都", menu:"蒙古タンメン", url:"https://www.moukotanmen-nakamoto.com/"},
+];
 
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
@@ -310,12 +310,16 @@ app.post("/ramen", (req, res) => {
   const id = ramen.length + 1;
   const name = req.body.name;
   const type = req.body.type;
+  const origin = req.body.origin;
+  const menu = req.body.menu;
   const url = req.body.url;
 
   ramen.push({
     id: id,
     name: name,
     type: type,
+    origin: origin,
+    menu: menu,
     url: url
   });
 
@@ -344,6 +348,8 @@ app.post("/ramen/update/:number", (req, res) => {
 
   ramen[number].name = req.body.name;
   ramen[number].type = req.body.type;
+  ramen[number].origin = req.body.origin;
+  ramen[number].menu = req.body.menu;
   ramen[number].url = req.body.url;
 
   res.redirect("/ramen");
