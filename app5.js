@@ -27,7 +27,7 @@ let station2 = [
 
 let soccer_japan = [
   {id:1, name:"塩貝健人", position:"FW", number:"25",team:"ヴォルフスブルク",league:"ブンデスリーガ２部"},
-  {id:2, name:"冨安健洋", position:"DF", number:"22",team:"クリスタルパレス",league:"プレミアリーグ"},
+  {id:2, name:"冨安健洋", position:"DF", number:"22",team:"クリスタルパレス",league:"プレミヤリーグ"},
   {id:3, name:"久保建英", position:"MF", number:"20",team:"レアル・ソシエダ",league:"ラ・リーガ"},
   {id:4, name:"鎌田大地", position:"MF", number:"10",team:"クリスタルパレス",league:"プレミヤリーグ"},
   {id:5, name:"坂本達裕", position:"FW", number:"30",team:"コヴェントリー・シティ",league:"プレミアリーグ"},
