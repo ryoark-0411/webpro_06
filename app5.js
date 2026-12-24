@@ -32,20 +32,22 @@ let soccer_japan = [
   {id:4, name:"鎌田大地", position:"MF", number:"10",team:"クリスタルパレス",league:"プレミヤリーグ"},
   {id:5, name:"坂本達裕", position:"FW", number:"30",team:"コヴェントリー・シティ",league:"プレミアリーグ"},
 ]
+
 let music = [
-  {id:1, name:"Aimer", genre:"J-POP", song:"残響散歌"},
-  {id:2, name:"YOASOBI", genre:"J-POP", song:"アイドル"},
-  {id:3, name:"BUMP OF CHICKEN", genre:"J-POP", song:"天体観測"},
-  {id:4, name:"RADWIMPS", genre:"J-POP", song:"前前前世"},
-  {id:5, name:"Official髭男dism", genre:"J-POP", song:"Pretender"},
-  {id:6, name:"spyair", genre:"J-POP", song:"オレンジ"},
-] 
+  {id:1, name:"Aimer", genre:"J-POP", song:"残響散歌", debut:"2011", style:"ソロ"},
+  {id:2, name:"YOASOBI", genre:"J-POP", song:"アイドル", debut:"2019", style:"ユニット"},
+  {id:3, name:"BUMP OF CHICKEN", genre:"J-POP", song:"天体観測", debut:"2000", style:"バンド"},
+  {id:4, name:"RADWIMPS", genre:"J-POP", song:"前前前世", debut:"2005", style:"バンド"},
+  {id:5, name:"Official髭男dism", genre:"J-POP", song:"Pretender", debut:"2018", style:"バンド"},
+  {id:6, name:"SPYAIR", genre:"J-POP", song:"オレンジ", debut:"2010", style:"バンド"},
+];
+
 let ramen = [
   {id:1, name:"一蘭", type:"豚骨ラーメン", url:"https://ichiran.com/"},
   {id:2, name:"一風堂", type:"豚骨ラーメン", url:"https://www.ippudo.com/"},
   {id:3, name:"山頭火", type:"塩ラーメン", url:"https://www.santouka.co.jp/"},
   {id:4, name:"天下一品", type:"こってりラーメン", url:"https://tenkaippin.com/"},
-  {id:5, name:"中本", type:"味噌ラーメン", url:"https://nakamoto.in/"},
+  {id:5, name:"中本", type:"味噌タンメン", url:"https://www.moukotanmen-nakamoto.com/"},
 ]
 
 app.get("/keiyo", (req, res) => {
@@ -225,12 +227,16 @@ app.post("/music", (req, res) => {
   const name = req.body.name;
   const genre = req.body.genre;
   const song = req.body.song;
+  const debut = req.body.debut;
+  const style = req.body.style;
 
   music.push({
     id: id,
     name: name,
     genre: genre,
-    song: song
+    song: song,
+    debut: debut,
+    style: style
   });
 
   res.redirect("/music");
@@ -272,10 +278,11 @@ app.post("/music/update/:number", (req, res) => {
   music[number].name = req.body.name;
   music[number].genre = req.body.genre;
   music[number].song = req.body.song;
+  music[number].debut = req.body.debut;
+  music[number].style = req.body.style;
 
   res.redirect("/music");
 });
-
 // 一覧表示
 app.get("/ramen", (req, res) => {
   res.render("ramen", {data: ramen});
