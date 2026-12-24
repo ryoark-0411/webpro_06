@@ -2,15 +2,22 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>歌手の詳細</title>
+    <title><%= data.name %>の詳細</title>
 </head>
 <body>
-    <h1>歌手の詳細</h1>
+    <h2><%= data.name %>の詳細</h2>
 
-    <p>歌手名：<%= data.name %></p>
-    <p>ジャンル：<%= data.genre %></p>
-    <p>代表曲：<%= data.song %></p>
+    <table border="1">
+        <tr><th>項目</th><th>データ</th></tr>
+        <tr><td>ID</td><td><%= data.id %></td></tr>
+        <tr><td>歌手名</td><td><%= data.name %></td></tr>
+        <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
+        <tr><td>代表曲</td><td><%= data.song %></td></tr>
+        <tr><td>デビュー年</td><td><%= data.debut %>年</td></tr>
+        <tr><td>活動形態</td><td><%= data.style %></td></tr>
+    </table>
 
+    <br>
     <a href="/music">一覧に戻る</a>
 </body>
 </html>
